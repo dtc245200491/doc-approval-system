@@ -1,0 +1,25 @@
+{
+  "name": "document-api",
+  "version": "1.0.0",
+  "description": "REST API service for distributed document approval workflow",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "postgresql",
+    "rabbitmq",
+    "microservices"
+  ],
+  "author": "dtc245200491",
+  "license": "ISC",
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
