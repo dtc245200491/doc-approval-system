@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: doc_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password123}
+      POSTGRES_DB: ${POSTGRES_DB:-doc_approval}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d doc_approval"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - doc_network
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: doc_rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"   # Cổng giao tiếp AMQP cho Node.js
+      - "15672:15672" # Cổng giao diện quản trị Web (Management UI)
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    networks:
+      - doc_network
+
+volumes:
+  pgdata:
+    driver: local
+
+networks:
+  doc_network:
+    driver: bridge
